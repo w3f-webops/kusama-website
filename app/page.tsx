@@ -45,7 +45,7 @@ export default function Home() {
             <Link href="/smart-contracts" className="text-white/80 hover:text-[#ff0066] transition-colors">
               CONTRACTS
             </Link>
-            <Link href="/vision" className="text-[#ff0066] transition-colors">
+            <Link href="/vision" className="text-white/80 hover:text-[#ff0066] transition-colors">
               BOUNTIES
             </Link>
 
