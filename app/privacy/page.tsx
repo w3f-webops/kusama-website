@@ -25,7 +25,7 @@ export default function Home() {
 
           <nav className="hidden md:flex items-center space-x-8 text-sm font-mono tracking-wider">
 
-            <Link href="/smart-contracts" className="text-[#ff0066] transition-colors">
+            <Link href="/smart-contracts" className="text-white/80 hover:text-[#ff0066] transition-colors">
               CONTRACTS
             </Link>
 
