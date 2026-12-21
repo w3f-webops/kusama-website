@@ -3,160 +3,36 @@
 import { useState, useEffect } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { Github, Twitter, MessageSquare, X, ExternalLink, Shield, Eye, Palette } from "lucide-react"
+import { Github, Twitter, MessageSquare, X, ExternalLink } from "lucide-react"
 import { GlitchText } from "@/components/glitch-text"
 import { HoverGlowButton } from "@/components/hover-glow-button"
 import { MobileNav } from "@/components/mobile-nav"
 
-const bounties = [
-  {
-    id: "pop",
-    title: "PROOF OF PERSONHOOD",
-    icon: Shield,
-    description:
-      "This bounty explores sybil-resilient, decentralized, public good and privacy-preserving ways for humans to prove their unique personhood online, without surveillance or revealing who they are.",
-    applyLink: "https://dweb.link/ipns/k51qzi5uqu5dk1h0t1ofq49oww8ykmcnsxl1h3m0d41pb58eog9f9yjjwxnnwh/",
-    formsLink: "https://formstr.app/i/kusama-pop",
-    color: "#00ffff",
-  },
-  {
-    id: "zkp",
-    title: "ZERO KNOWLEDGE PROOFS",
-    icon: Eye,
-    description:
-      "This bounty supports builders on Kusama who want to create the solutions that protect the freedom of privacy that enables verification without compromising privacy. Less trust, more proofs.",
-    applyLink: "https://zk.kusama.vision/",
-    formsLink: "https://www.notion.so/2f5593191de281d1a4b3e22ac30c6d2f",
-    color: "#ff0066",
-  },
-  {
-    id: "art",
-    title: "ART & SOCIAL EXPERIMENTS",
-    icon: Palette,
-    description:
-      "This bounty enables artists and creators to contribute to Kusama's cypherpunk philosophy and embody it in traditional art forms, media, avant-garde artifacts, or social on-chain happenings that represent the Web3 values to the existing community and new audiences.",
-    applyLink: "https://art.ksm.vision",
-    formsLink: "https://art.ksm.vision/basis-terms/",
-    color: "#9900ff",
-  },
-]
-
-function BountyCard({
-  bounty,
-  index,
-}: {
-  bounty: (typeof bounties)[0]
-  index: number
-}) {
-  const [isHovered, setIsHovered] = useState(false)
-  const Icon = bounty.icon
-
-  return (
-    <div
-      className="relative group h-full"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      style={{ animationDelay: `${index * 150}ms` }}
-    >
-      {/* Glow effect */}
-      <div
-        className="absolute -inset-0.5 rounded-lg opacity-0 group-hover:opacity-75 blur-xl transition-all duration-500"
-        style={{ backgroundColor: bounty.color }}
-      />
-
-      {/* Card */}
-      <div className="relative bg-black border border-white/10 group-hover:border-opacity-50 rounded-lg p-8 transition-all duration-300 h-full flex flex-col"
-        style={{ borderColor: isHovered ? bounty.color : undefined }}
-      >
-        {/* Header */}
-        <div className="flex items-start gap-4 mb-6">
-          <div
-            className="p-3 rounded-lg transition-colors duration-300 shrink-0"
-            style={{
-              backgroundColor: `${bounty.color}15`,
-              borderColor: `${bounty.color}30`,
-              borderWidth: 1,
-            }}
-          >
-            <Icon size={28} style={{ color: bounty.color }} />
-          </div>
-          <div className="flex-1">
-            <h3 className="text-xl font-mono font-bold tracking-wider" style={{ color: bounty.color }}>
-              {bounty.title}
-            </h3>
-            <div className="h-0.5 w-16 mt-2 transition-all duration-300 group-hover:w-full"
-              style={{ backgroundColor: bounty.color, opacity: 0.5 }}
-            />
-          </div>
-        </div>
-
-        {/* Description */}
-        <p className="text-white/70 font-mono text-sm leading-relaxed mb-8 flex-grow">
-          {bounty.description}
-        </p>
-
-        {/* Actions */}
-        <div className="flex flex-wrap gap-3 mt-auto">
-          <Link
-            href={bounty.applyLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-md font-mono text-sm font-medium tracking-wider transition-all duration-200 hover:scale-105"
-            style={{
-              backgroundColor: bounty.color,
-              color: bounty.color === "#00ffff" ? "#000" : "#fff",
-            }}
-          >
-            VISIT WEBSITE
-            <ExternalLink size={14} />
-          </Link>
-
-          {bounty.formsLink && (
-            <Link
-              href={bounty.formsLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-md font-mono text-sm font-medium tracking-wider border transition-all duration-200 hover:bg-opacity-10"
-              style={{
-                borderColor: bounty.color,
-                color: bounty.color,
-                backgroundColor: isHovered ? `${bounty.color}10` : "transparent",
-              }}
-            >
-              SUBMISSION FORM
-              <ExternalLink size={14} />
-            </Link>
-          )}
-
-          {bounty.tcLink && (
-            <Link
-              href={bounty.tcLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-md font-mono text-xs tracking-wider text-white/50 hover:text-white/80 transition-colors"
-            >
-              T&C
-              <ExternalLink size={12} />
-            </Link>
-          )}
-        </div>
-
-        {/* Corner accents */}
-        <div className="absolute top-0 left-0 w-4 h-4 border-t border-l transition-colors duration-300"
-          style={{ borderColor: isHovered ? bounty.color : "rgba(255,255,255,0.1)" }}
-        />
-        <div className="absolute top-0 right-0 w-4 h-4 border-t border-r transition-colors duration-300"
-          style={{ borderColor: isHovered ? bounty.color : "rgba(255,255,255,0.1)" }}
-        />
-        <div className="absolute bottom-0 left-0 w-4 h-4 border-b border-l transition-colors duration-300"
-          style={{ borderColor: isHovered ? bounty.color : "rgba(255,255,255,0.1)" }}
-        />
-        <div className="absolute bottom-0 right-0 w-4 h-4 border-b border-r transition-colors duration-300"
-          style={{ borderColor: isHovered ? bounty.color : "rgba(255,255,255,0.1)" }}
-        />
-      </div>
-    </div>
-  )
+const fund = {
+  summary: [
+    "One fund for projects that question established systems and put cypherpunk values into practice on Kusama: decentralization, privacy, freedom, ownership and personal sovereignty.",
+    "It backs early experiments and established teams alike, as long as the work clearly benefits Kusama. Open to individuals, groups, DAOs and companies, and paid against milestones.",
+  ],
+  priorities: [
+    {
+      title: "EXPERIMENTS AND USER ACQUISITION",
+      text: "Solve specific problems, test useful ideas and bring new users.",
+    },
+    {
+      title: "CULTURE ON KUSAMA",
+      text: "Art, technology and social experiments that shape Kusama's identity.",
+    },
+    {
+      title: "KSM, CORETIME AND FUTURE JAM UTILITY",
+      text: "Practical uses for KSM, coretime and other network resources.",
+    },
+    {
+      title: "POLKADOT PARTNERSHIPS AND ADOPTION",
+      text: "Projects that benefit both Kusama and Polkadot.",
+    },
+  ],
+  status: "APPLICATIONS OPEN IN EARLY 2027",
+  referendumLink: "https://kusama.subsquare.io/referenda/680",
 }
 
 export default function VisionPage() {
@@ -291,7 +167,7 @@ export default function VisionPage() {
                 which are not granted.
               </p>
               <p>
-                The Kusama Vision program enables three bounties to fund the tools of a movement that believes
+                The Kusama Vision program funds the tools of a movement that believes
                 that <span className="text-[#ff0066]">resistance is built in code</span> and that{" "}
                 <span className="text-[#00ffff]">freedom must be engineered, not requested</span>.
               </p>
@@ -307,20 +183,49 @@ export default function VisionPage() {
           <div className="h-px bg-gradient-to-r from-transparent via-[#ff0066]/50 to-transparent" />
         </div>
 
-        {/* Bounties Section */}
-        <section className="py-20 px-4 bg-gradient-to-b from-black via-[#0a0008] to-black">
+        {/* Fund Section */}
+        <section className="py-16 px-4 bg-gradient-to-b from-black via-[#0a0008] to-black">
           <div className="container mx-auto max-w-6xl">
-            <h2 className="text-3xl md:text-4xl font-mono font-bold mb-4 text-center">
-              <span className="text-[#ff0066]">VISION</span> BOUNTIES
+            <h2 className="text-2xl md:text-3xl font-mono font-bold tracking-wider mb-8">
+              <span className="text-[#ff0066]">CYPHERPUNK</span> VISION FUND
             </h2>
-            <p className="text-white/50 font-mono text-center mb-16 max-w-xl mx-auto">
-              Three pillars of the cypherpunk future. Choose your path.
-            </p>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-              {bounties.map((bounty, index) => (
-                <BountyCard key={bounty.id} bounty={bounty} index={index} />
-              ))}
+            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_auto] gap-10 lg:items-start">
+              <div className="space-y-4 text-white/70 font-mono text-sm md:text-base leading-relaxed">
+                {fund.summary.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+
+              <ol className="space-y-4 font-mono">
+                {fund.priorities.map((priority, index) => (
+                  <li key={priority.title} className="flex gap-3">
+                    <span className="text-sm tracking-wider text-[#ff0066]">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <div>
+                      <h3 className="text-sm tracking-wider text-white/90">{priority.title}</h3>
+                      <p className="text-xs leading-relaxed text-white/50 mt-1">{priority.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+
+              <div className="flex flex-col items-start lg:items-end gap-4 lg:self-center">
+                <p className="flex items-center gap-2 font-mono text-xs tracking-widest text-white/70">
+                  <span className="w-2 h-2 rounded-full bg-[#ff0066] animate-pulse" />
+                  {fund.status}
+                </p>
+                <Link
+                  href={fund.referendumLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#ff0066] text-white font-mono text-sm font-medium tracking-wider transition-all duration-200 hover:scale-105"
+                >
+                  REFERENDUM #680
+                  <ExternalLink size={14} />
+                </Link>
+              </div>
             </div>
           </div>
         </section>
